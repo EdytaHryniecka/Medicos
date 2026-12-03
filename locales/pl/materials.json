@@ -4,6 +4,7 @@
 
   "materials-filter.search-material": "Wyszukaj surowiec",
   "materials-filter.search": "Wyszukaj surowiec po nazwie, INCI lub numerze CAS...",
+  "materials-filter.search-short": "Nazwa, INCI lub CAS...",
   "materials-filter.industry": "Branże",
   "materials-filter.all-industries": "Wszystkie branże",
   "materials-filter.household-chemicals": "Chemia gospodarcza",
@@ -13,6 +14,8 @@
   "materials-filter.podiatry": "Podologia",
   "materials-filter.food": "Żywność i suplementy diety",
   "materials-filter.other-industries": "Pozostałe branże",
+  "materials-filter.group": "Grupa surowców",
+  "materials-filter.all-groups": "Wszystkie grupy",
   "materials-filter.sort": "Sortuj po",
   "materials-filter.name-up": "Nazwa rosnąco (od A do Z)",
   "materials-filter.name-down": "Nazwa malejąco (od Z do A)",

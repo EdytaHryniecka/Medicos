@@ -4,6 +4,7 @@
 
   "materials-filter.search-material": "Search for raw material",
   "materials-filter.search": "Search for a raw material by name, INCI or CAS number...",
+  "materials-filter.search-short": "Name, INCI or CAS...",
   "materials-filter.industry": "Sectors",
   "materials-filter.all-industries": "All sectors",
   "materials-filter.household-chemicals": "Household chemicals",
@@ -13,6 +14,8 @@
   "materials-filter.podiatry": "Podiatry",
   "materials-filter.food": "Food and dietary supplements",
   "materials-filter.other-industries": "Other sectors",
+  "materials-filter.group": "Raw material group",
+  "materials-filter.all-groups": "All groups",
   "materials-filter.sort": "Sort by",
   "materials-filter.name-up": "Name ascending (A to Z)",
   "materials-filter.name-down": "Name descending (Z to A)",

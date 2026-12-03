@@ -25,36 +25,10 @@ const FORMULATION_FIELDS = [
 ]
 const INGREDIENT_FIELDS = ["name", "inci", "description", "material"]
 
-const RAW_MATERIAL_GROUPS = [
-  "Emolienty",
-  "Humektanty",
-  "Emulgatory i koemulgatory",
-  "Solubilizatory",
-  "Surfaktanty myjące i pianotwórcze",
-  "Modyfikatory reologii i konsystencji",
-  "Składniki kondycjonujące",
-  "Składniki filmotwórcze i utrwalające",
-  "Składniki aktywne",
-  "Antyoksydanty",
-  "Konserwanty i wsparcie konserwacji",
-  "Składniki dezodorujące i antyperspiracyjne",
-  "Filtry UV",
-  "Pigmenty i barwniki",
-  "Modyfikatory sensoryczne i optyczne",
-  "Składniki złuszczające",
-  "Środki zwilżające i dyspergujące",
-  "Chelatory",
-  "Regulatory pH i bufory",
-  "Rozpuszczalniki i nośniki",
-  "Składniki zapachowe",
-]
-
-const normalizeGroups = groups => {
-  const selected = new Set(
-    (Array.isArray(groups) ? groups : []).map(group => (group || "").trim())
-  )
-  return RAW_MATERIAL_GROUPS.filter(group => selected.has(group))
-}
+const {
+  RAW_MATERIAL_GROUPS,
+  normalizeGroups,
+} = require(`./src/utils/rawMaterialGroups`)
 
 const TYPES_QUERY = `
   query {
@@ -651,6 +625,10 @@ exports.createSchemaCustomization = ({ actions }) => {
 
     type Fields {
       slug: String
+    }
+
+    type ContentfulMaterials implements Node {
+      rawMaterialGroups: [String]
     }
   `)
 }

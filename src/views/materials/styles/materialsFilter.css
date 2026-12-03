@@ -21,6 +21,48 @@
   margin-bottom: 15px;
 }
 
+.materials-f-container .filter-con .filters.filters--groups {
+  grid-template-columns: minmax(0, 1fr) 282px 282px 282px;
+}
+
+@media screen and (max-width: 1399.98px) {
+  .materials-f-container .filter-con .filters.filters--groups {
+    grid-template-columns: minmax(0, 1fr) 240px 282px 282px;
+  }
+}
+
+@media screen and (max-width: 1366.98px) {
+  .materials-f-container .filter-con .filters.filters--groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.materials-f-container .filter-con .filters .group-filter .dropdown-toggle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 40px;
+}
+
+.materials-f-container .filter-con .filters .group-filter .dropdown-menu {
+  max-height: 254px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--Input-Border, #d3e2f8) transparent;
+}
+
+.materials-f-container .filter-con .filters .group-filter .dropdown-item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  white-space: normal;
+}
+
+.materials-f-container .filter-con .filters .group-filter .dropdown-item input {
+  flex: 0 0 auto;
+}
+
 .materials-f-container .filter-con .filters label {
   color: var(--Input-Label, #144487);
   font-size: 14px;
@@ -40,6 +82,12 @@
   border-radius: 12px;
   color: var(--main-text, #0a2243);
   border: 1px solid var(--Input-Border, #d3e2f8);
+}
+
+.materials-f-container .filter-con .filters.filters--groups .material-input {
+  min-width: 0;
+  padding-right: 40px;
+  text-overflow: ellipsis;
 }
 
 .materials-f-container .filter-con .filters .material-input::placeholder {
@@ -158,7 +206,15 @@
   .materials-f-container .filter-con .filters .material-input {
     background-position-x: 98%;
   }
+}
 
+@media screen and (max-width: 767.98px) {
+  .materials-f-container .filter-con .filters.filters--groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 1200px) {
   .materials-f-container .filter-con p {
     margin-left: auto;
     margin-right: auto;

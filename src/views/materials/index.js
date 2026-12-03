@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from "react"
+import React, { useEffect, useMemo, useState, useContext } from "react"
 import Seo from "../../components/seo"
 import { useTranslation, I18nextContext } from "gatsby-plugin-react-i18next"
 import MaterialsHeader from "./components/materialsHeader"
@@ -12,6 +12,7 @@ import MaterialsDontFind from "./components/materialsDontFind"
 import "bootstrap/dist/css/bootstrap.min.css"
 import { useLocation } from "@reach/router"
 import { slugify } from "../../utils/slugify"
+import { normalizeGroups } from "../../utils/rawMaterialGroups"
 
 const CATEGORY_QUERY_KEYWORDS = [
   "household-chemicals",
@@ -43,6 +44,7 @@ const Materials = () => {
             inci
             cas
             form
+            rawMaterialGroups
             generalInformation {
               raw
             }
@@ -71,6 +73,14 @@ const Materials = () => {
     "Żywność i suplementy diety",
     "Pozostałe branże",
   ])
+  const availableGroups = useMemo(() => {
+    const used = getCurrentTranslations(
+      data.allContentfulMaterials.edges,
+      language
+    ).flatMap(material => normalizeGroups(material.node.rawMaterialGroups))
+    return normalizeGroups(used)
+  }, [data.allContentfulMaterials.edges, language])
+  const [selectedGroups, setSelectedGroups] = useState([])
   const [selectedSort, setSelectedSort] = useState("name-up")
   const [searchedData, setSearchedData] = useState([])
 
@@ -148,7 +158,17 @@ const Materials = () => {
           )
         )
 
-        return (titleMatches || inciMatches || casMatches) && categoryMatches
+        const groupMatches =
+          selectedGroups.length === 0 ||
+          normalizeGroups(material.node.rawMaterialGroups).some(group =>
+            selectedGroups.includes(group)
+          )
+
+        return (
+          (titleMatches || inciMatches || casMatches) &&
+          categoryMatches &&
+          groupMatches
+        )
       })
 
       const sortedMaterials = filteredMaterials.sort((a, b) => {
@@ -172,6 +192,7 @@ const Materials = () => {
     language,
     searchMaterial,
     selectedIndustry,
+    selectedGroups,
     selectedSort,
   ])
 
@@ -181,6 +202,10 @@ const Materials = () => {
 
   const handleSelectedIndustryChange = value => {
     setSelectedIndustry(value)
+  }
+
+  const handleSelectedGroupsChange = value => {
+    setSelectedGroups(value)
   }
 
   const handleSelectedSortChange = value => {
@@ -196,6 +221,7 @@ const Materials = () => {
       "Żywność i suplementy diety",
       "Pozostałe branże",
     ])
+    setSelectedGroups([])
     setSelectedSort("name-up")
   }
 
@@ -215,9 +241,12 @@ const Materials = () => {
       <MaterialsFilter
         onSearchMaterialChange={handleSearchMaterialChange}
         onSelectedIndustryChange={handleSelectedIndustryChange}
+        onSelectedGroupsChange={handleSelectedGroupsChange}
         onSelectedSortChange={handleSelectedSortChange}
         searchMaterial={searchMaterial}
         selectedIndustry={selectedIndustry}
+        groups={availableGroups}
+        selectedGroups={selectedGroups}
         selectedSort={selectedSort}
         resetFilters={resetFilters}
       />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { useTranslation } from "gatsby-plugin-react-i18next"
 import "../styles/materialsFilter.css"
 import "bootstrap/dist/css/bootstrap.min.css"
@@ -7,24 +7,53 @@ import Dropdown from "react-bootstrap/Dropdown"
 const MaterialsFilter = ({
   onSearchMaterialChange,
   onSelectedIndustryChange,
+  onSelectedGroupsChange,
   onSelectedSortChange,
   searchMaterial,
   selectedIndustry,
+  groups = [],
+  selectedGroups = [],
   selectedSort,
   resetFilters,
 }) => {
   const { t } = useTranslation()
-  const [materialPlaceholder, setMaterialPlaceholder] = useState(
-    `${t`materials-filter.search`}`
-  )
+  const fullPlaceholder = t`materials-filter.search`
+  const shortPlaceholder = t`materials-filter.search-short`
+  const searchInputRef = useRef(null)
+  const [materialPlaceholder, setMaterialPlaceholder] =
+    useState(fullPlaceholder)
 
   useEffect(() => {
-    if (window.innerWidth < 568) {
+    const input = searchInputRef.current
+    const context = document.createElement("canvas").getContext("2d")
+    if (!input || !context) return undefined
+    let active = true
+    const update = () => {
+      if (!active) return
+      const style = window.getComputedStyle(input)
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+      const available =
+        input.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight)
       setMaterialPlaceholder(
-        `${t`materials-filter.search`}`.slice(0, 30) + "..."
+        context.measureText(fullPlaceholder).width <= available
+          ? fullPlaceholder
+          : shortPlaceholder
       )
     }
-  }, [])
+    update()
+    if (document.fonts) document.fonts.ready.then(update)
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null
+    if (observer) observer.observe(input)
+    else window.addEventListener("resize", update)
+    return () => {
+      active = false
+      if (observer) observer.disconnect()
+      else window.removeEventListener("resize", update)
+    }
+  }, [fullPlaceholder, shortPlaceholder])
 
   const handleSearchMaterialChange = event => {
     const value = event.target.value
@@ -70,6 +99,18 @@ const MaterialsFilter = ({
     onSelectedIndustryChange(updatedIndustry)
   }
 
+  const groupLabel = group =>
+    t(`formulations.group.${group}`, { defaultValue: group })
+
+  const handleSelectedGroupChange = event => {
+    const { value, checked } = event.target
+    onSelectedGroupsChange(
+      checked
+        ? [...selectedGroups.filter(item => item !== value), value]
+        : selectedGroups.filter(item => item !== value)
+    )
+  }
+
   const handleSelectedSortChange = sortValue => {
     onSelectedSortChange(sortValue)
   }
@@ -79,10 +120,15 @@ const MaterialsFilter = ({
       <div className="materials-f-container">
         <div className="container">
           <div className="filter-con">
-            <div className="filters">
+            <div
+              className={`filters${
+                groups.length > 0 ? " filters--groups" : ""
+              }`}
+            >
               <div className="input-filter">
                 <label htmlFor="material">{t`materials-filter.search-material`}</label>
                 <input
+                  ref={searchInputRef}
                   className="material-input"
                   id="material"
                   placeholder={materialPlaceholder}
@@ -90,6 +136,50 @@ const MaterialsFilter = ({
                   onChange={handleSearchMaterialChange}
                 />
               </div>
+              {groups.length > 0 && (
+                <div className="group-filter">
+                  <label htmlFor="groups">{t`materials-filter.group`}</label>
+                  <Dropdown id="groups" autoClose="outside">
+                    <Dropdown.Toggle
+                      id="down-centered"
+                      title={
+                        selectedGroups.length === 1
+                          ? groupLabel(selectedGroups[0])
+                          : undefined
+                      }
+                    >
+                      {selectedGroups.length === 0 &&
+                        `${t`materials-filter.all-groups`}`}
+                      {selectedGroups.length === 1 &&
+                        groupLabel(selectedGroups[0])}
+                      {selectedGroups.length > 1 &&
+                        selectedGroups.length +
+                          `${t`materials-filter.checked`}`}
+                    </Dropdown.Toggle>
+                    <Dropdown.Menu flip={false}>
+                      <Dropdown.Item>
+                        <p
+                          onClick={() => onSelectedGroupsChange([])}
+                        >{t`materials-filter.all-groups`}</p>
+                      </Dropdown.Item>
+                      {groups.map((group, index) => (
+                        <Dropdown.Item key={group}>
+                          <input
+                            type="checkbox"
+                            id={`material-group-${index}`}
+                            value={group}
+                            checked={selectedGroups.includes(group)}
+                            onChange={handleSelectedGroupChange}
+                          />
+                          <label htmlFor={`material-group-${index}`}>
+                            {groupLabel(group)}
+                          </label>
+                        </Dropdown.Item>
+                      ))}
+                    </Dropdown.Menu>
+                  </Dropdown>
+                </div>
+              )}
               <div>
                 <label htmlFor="industries">{t`materials-filter.industry`}</label>
                 <Dropdown id="industries" autoClose="outside">
