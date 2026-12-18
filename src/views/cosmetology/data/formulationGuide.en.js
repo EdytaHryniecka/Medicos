@@ -26,8 +26,9 @@ const formulationGuideEn = [
       },
       {
         need: "A vegan formulation needs to retain the rich feel, water-binding capacity and protective properties associated with lanolin.",
-        materials: ["PLANDOOL-G"],
-        text: " – a 100% plant-based alternative to lanolin, combining high water-binding capacity with a rich, soft feel and good adhesion to the skin.",
+        materials: [],
+        lead: "Phytoesters and functional plant-derived lipids",
+        text: " – an approach worth exploring in formulations requiring a rich sensory profile, film-forming properties and water-binding capacity. The selection of a suitable ingredient depends on the function it needs to fulfil and the type of formulation.",
       },
       {
         need: "The formulation needs to combine a rich lipid profile with a new approach to replacing conventional plant butters and oils.",

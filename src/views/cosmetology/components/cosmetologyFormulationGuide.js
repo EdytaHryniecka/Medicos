@@ -320,6 +320,11 @@ const CosmetologyFormulationGuide = ({ onCtaClick }) => {
                                 <ArrowConnector isFirst={isFirst} />
                               </div>
                               <p className="p--p1 cosmetology-guide-answer">
+                                {row.lead && (
+                                  <strong className="cosmetology-guide-lead">
+                                    {row.lead}
+                                  </strong>
+                                )}
                                 {row.materials.map((name, materialIndex) => (
                                   <React.Fragment key={name}>
                                     {materialIndex > 0 && " / "}

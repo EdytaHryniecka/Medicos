@@ -194,6 +194,10 @@
   color: var(--Dark, #0a2243);
 }
 
+.cosmetology-guide-lead {
+  font-weight: 600;
+}
+
 .cosmetology-guide-material-link:hover {
   color: var(--Blue, #4d8ce5);
 }

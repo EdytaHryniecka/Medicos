@@ -26,8 +26,9 @@ const formulationGuidePl = [
       },
       {
         need: "Formulacja wegańska ma zachować bogaty charakter, zdolność wiązania wody i właściwości ochronne kojarzone z lanoliną.",
-        materials: ["PLANDOOL-G"],
-        text: " – w 100% roślinna alternatywa dla lanoliny, łącząca wysoką zdolność wiązania wody z bogatą, miękką sensoryką i dobrą adhezją do skóry.",
+        materials: [],
+        lead: "Roślinne estry emoliencyjne, w tym estry fitosteroli",
+        text: " – kierunek do rozważenia przy projektowaniu alternatyw dla lanoliny. W zależności od struktury chemicznej mogą wspierać wiązanie wody w fazie lipidowej, tworzenie filmu ochronnego oraz uzyskanie bogatej, otulającej sensoryki.",
       },
       {
         need: "Formulacja ma łączyć bogaty profil lipidowy z nowym podejściem do zastępowania tradycyjnych maseł i olejów roślinnych.",
